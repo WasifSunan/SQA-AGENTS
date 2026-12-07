@@ -64,7 +64,7 @@ More `/qa-lead` commands: `/qa-lead smoke test` (quick check) and `/qa-lead rete
 5. **Answer if it asks**, e.g. "Can I make a payment?" Type yes or no.
 6. **Get your report:** `open reports`. The Excel report is there, with bugs and screenshots.
 
-About logins: typing a test-account login in the chat is fine. For real or important accounts, ask your lead first.
+About logins: typing a test-account login in the chat is fine. For real or important accounts, use environment variables instead (see "Logins without typing them in chat").
 
 ## Part 3: Test a mobile app (APK)
 
