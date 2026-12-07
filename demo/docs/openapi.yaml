@@ -1,0 +1,118 @@
+openapi: 3.0.3
+info:
+  title: TaskDesk API
+  version: 1.0.0
+  description: Contract for the TaskDesk demo. The demo server breaks parts of it on purpose (see ANSWER_KEY.md).
+servers:
+  - url: http://127.0.0.1:4010
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+      additionalProperties: false
+    Task:
+      type: object
+      required: [id, title, due, status]
+      properties:
+        id: { type: integer }
+        title: { type: string, minLength: 1, maxLength: 50 }
+        due: { type: string, format: date }
+        status: { type: string, enum: [Open, Done] }
+      additionalProperties: false
+    NewTask:
+      type: object
+      required: [title, due]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 50 }
+        due: { type: string, format: date, description: Today or later }
+    User:
+      type: object
+      required: [id, username]
+      properties:
+        id: { type: integer }
+        username: { type: string }
+      additionalProperties: false
+security:
+  - bearer: []
+paths:
+  /api/login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token]
+                properties:
+                  token: { type: string }
+        '400': { description: Malformed body, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: "Invalid username or password (same message for both)", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/register:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string, minLength: 3, maxLength: 20, pattern: '^[a-z0-9_]+$' }
+                password: { type: string, minLength: 8 }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/User' } } } }
+        '400': { description: Invalid data, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { description: Username already taken, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/tasks:
+    get:
+      description: Tasks of the signed-in user (taken from the token). Max 200 ms p95.
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Task' } } } } }
+        '401': { description: Not signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewTask' }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Task' } } } }
+        '400': { description: Invalid data, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: Not signed in }
+        '409': { description: Duplicate title for this user }
+  /api/tasks/export:
+    get:
+      description: CSV export of the signed-in user's tasks. Max 500 ms p95 at 20 concurrent users.
+      responses:
+        '200': { description: CSV, content: { text/csv: { schema: { type: string } } } }
+        '401': { description: Not signed in }
+  /api/tasks/{id}:
+    delete:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: Deleted }
+        '401': { description: Not signed in }
+        '403': { description: Not your task }
+        '404': { description: No such task, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }

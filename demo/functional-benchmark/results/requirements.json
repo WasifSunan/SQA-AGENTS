@@ -1,0 +1,64 @@
+{
+ "source": "PRD.md",
+ "requirements": [
+  {
+   "id": "REQ-1",
+   "text": "User can add a customer with Name and Phone.",
+   "cases": [
+    "TC-001",
+    "TC-015",
+    "TC-018",
+    "TC-020",
+    "TC-022"
+   ]
+  },
+  {
+   "id": "REQ-2",
+   "text": "Name is required.",
+   "cases": [
+    "TC-003",
+    "TC-004",
+    "TC-024"
+   ]
+  },
+  {
+   "id": "REQ-3",
+   "text": "Phone is required and must be exactly 11 digits (Bangladesh mobile).",
+   "cases": [
+    "TC-005",
+    "TC-006",
+    "TC-007",
+    "TC-008",
+    "TC-009",
+    "TC-029"
+   ]
+  },
+  {
+   "id": "REQ-4",
+   "text": "Added customers appear in the table and Total updates.",
+   "cases": [
+    "TC-001",
+    "TC-002",
+    "TC-017"
+   ]
+  },
+  {
+   "id": "REQ-5",
+   "text": "User can search customers by name.",
+   "cases": [
+    "TC-010",
+    "TC-011",
+    "TC-012",
+    "TC-013",
+    "TC-014"
+   ]
+  }
+ ],
+ "assumptions": [
+  "A-1: \"Total\" in REQ-4 is assumed to mean the count of rows shown; it currently shows the filtered count (SUG-008).",
+  "A-2: \"Bangladesh mobile\" in REQ-3 is assumed to mean 11 digits starting 01[3-9]; FUN-008 depends on this.",
+  "A-3: Search (REQ-5) is assumed to be case-insensitive partial match, the common user expectation.",
+  "A-4: Data loss on reload is expected (in-memory per environment note).",
+  "A-5: Bangla digits in Phone (০১৭...) are rejected; PRD is silent, behaviour accepted."
+ ]
+}

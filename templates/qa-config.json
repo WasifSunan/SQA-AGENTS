@@ -1,0 +1,50 @@
+{
+  "app_name": "Example App",
+  "report_owner": "Your Name",
+  "google_drive_folder": "QA Reports",
+  "drive_auto_upload": false,
+  "allow_write_probes": false,
+  "environments": {
+    "staging": "https://staging.example.com",
+    "dev": "http://localhost:3000"
+  },
+  "allowed_environments": ["staging", "dev", "local"],
+  "production": {
+    "mode": "off",
+    "hosts": [],
+    "approved_by": "",
+    "approval_ref": "",
+    "expires": "",
+    "contact": "",
+    "windows": [{ "days": ["Sat", "Sun"], "start": "01:00", "end": "05:00" }],
+    "max_rps": 2,
+    "max_requests": 500
+  },
+  "platform": "web",
+  "timezone": "Asia/Dhaka",
+  "locale": "en-BD",
+  "currency": "BDT",
+  "date_format": "DD-MMM-YYYY",
+  "roles": {
+    "admin": { "user_env": "QA_ADMIN_USER", "pass_env": "QA_ADMIN_PASS" },
+    "user": { "user_env": "QA_USER", "pass_env": "QA_PASS" }
+  },
+  "critical_modules": ["Payments", "Stock", "Orders"],
+  "severity_rules": [
+    { "when": "module in critical_modules and issue_type in [Data, Functional]", "min_severity": "High" },
+    { "when": "wrong money, stock or tax amount", "min_severity": "Critical" }
+  ],
+  "browsers": ["chromium", "firefox", "webkit"],
+  "a11y_standard": "WCAG 2.2 AA",
+  "perf_budgets": { "api_p95_ms": 1000, "api_p99_ms": 2000, "error_rate": 0.01, "lcp_ms": 2500, "expected_peak_users": 50 },
+  "visual_diff_threshold": 0.01,
+  "bug_tracker": {
+    "tool": "none",
+    "project": "",
+    "issue_type": "Bug",
+    "labels": ["qa"],
+    "security_project": "",
+    "component_map": { "Customers": "CRM" },
+    "assignee_map": {}
+  }
+}

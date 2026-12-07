@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(chmod 777 *)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(k6 cloud *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(security *)",
+      "Bash(sudo *)",
+      "Bash(wget * | sh)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/Library/Keychains/**)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(vercel *)",
+      "Bash(gh *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(k6 run *)",
+      "Bash(curl *)"
+    ]
+  }
+}

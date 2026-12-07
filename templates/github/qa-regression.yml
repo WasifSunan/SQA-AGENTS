@@ -1,0 +1,48 @@
+# Runs the Playwright regression scripts saved by the QA agents on every push and pull request.
+# Copy to .github/workflows/qa-regression.yml in the app's repository, then:
+#   1. Copy the agent's scripts folder into the repo, e.g. qa-output/<date>/scripts -> tests/qa/
+#   2. Add repository secrets: QA_URL, QA_USER, QA_PASS (and any QA_<ROLE>_USER / QA_<ROLE>_PASS).
+#   3. Point QA_URL at a staging or preview deployment, never production.
+name: QA regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      QA_URL: ${{ secrets.QA_URL }}
+      QA_USER: ${{ secrets.QA_USER }}
+      QA_PASS: ${{ secrets.QA_PASS }}
+      QA_RUN_ID: gh${{ github.run_id }}
+    defaults:
+      run:
+        working-directory: tests/qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          [ -f package.json ] || npm init -y
+          npm i -D @playwright/test
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run regression suite
+        run: npx playwright test --project=${{ matrix.browser }} --reporter=html,github
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-${{ matrix.browser }}
+          path: tests/qa/playwright-report
+          retention-days: 14

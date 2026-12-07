@@ -1,0 +1,17 @@
+qa-output/
+reports/
+.env
+.env.*
+.DS_Store
+node_modules/
+demo/package.json
+demo/package-lock.json
+# secrets and test artefacts
+!.env.example
+evidence/
+*.har
+storageState*.json
+auth*.json
+cookies*.txt
+*.pem
+*.key

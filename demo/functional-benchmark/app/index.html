@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Customer Manager</title>
+<style>body{font-family:sans-serif;margin:20px}table{border-collapse:collapse;margin-top:10px}td,th{border:1px solid #ccc;padding:4px 8px}.err{color:red}</style></head>
+<body>
+<nav><a href="index.html">Home</a> | <a href="help.html">Help</a> | <a href="about.html">About</a></nav>
+<h1>Customers</h1>
+<form id="f">
+  Name <input id="name"> 
+  <input id="phone" placeholder="Phone">
+  <button type="submit" id="add">Add Customer</button>
+  <span id="msg" class="err"></span>
+</form>
+<input id="search" placeholder="Search by name"> <button id="export">Export CSV</button>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="count"></p>
+<footer><a href="#">Privacy</a> | <a href="about.html">Contact</a></footer>
+<script>
+let list=[];
+function render(){const q=document.getElementById('search').value;
+ const r=list.filter(c=>c.name.includes(q));
+ document.getElementById('rows').innerHTML=r.map((c,i)=>`<tr><td>${c.name}</td><td>${c.phone}</td><td><button onclick="del(${i})">Delete</button></td></tr>`).join('');
+ document.getElementById('count').textContent='Total: '+r.length;}
+function del(i){list.splice(i,1);render();}
+document.getElementById('search').oninput=render;
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const n=document.getElementById('name').value,p=document.getElementById('phone').value,m=document.getElementById('msg');
+ if(n===''){m.textContent='Name is required';return}
+ if(!/^\d{10,11}$/.test(p)){m.textContent='Invalid phone';return}
+ setTimeout(()=>{list.push({name:n,phone:p});render();},300);
+ m.textContent='';};
+render();
+</script></body></html>

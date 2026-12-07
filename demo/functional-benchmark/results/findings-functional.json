@@ -1,0 +1,1140 @@
+{
+ "agent": "qa-functional-tester",
+ "mode": "full",
+ "run_id": "rw43j",
+ "environment": "local dev (http://localhost:8765)",
+ "build": "Customer Manager v1.0 (per about.html)",
+ "platform": "web",
+ "roles_tested": [
+  "anonymous (no login)"
+ ],
+ "results": [
+  {
+   "id": "TC-001",
+   "req": "REQ-1",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "positive",
+   "title": "Add customer with valid name and 11-digit phone",
+   "status": "Pass",
+   "actual": "rows=[[\"QA_FT_rw43j_Rahim\",\"01712345678\"]]",
+   "evidence": [
+    "evidence/TC-001.png"
+   ],
+   "script": "scripts/TC-001.spec.ts"
+  },
+  {
+   "id": "TC-002",
+   "req": "REQ-4",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "positive",
+   "title": "Total count updates after each add",
+   "status": "Pass",
+   "actual": "Total: 0 -> Total: 1 -> Total: 2",
+   "evidence": [
+    "evidence/TC-002.png"
+   ],
+   "script": "scripts/TC-002.spec.ts"
+  },
+  {
+   "id": "TC-003",
+   "req": "REQ-2",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Empty name rejected with \"Name is required\"",
+   "status": "Pass",
+   "actual": "msg=\"Name is required\", rows=0",
+   "evidence": [
+    "evidence/TC-003.png"
+   ],
+   "script": "scripts/TC-003.spec.ts"
+  },
+  {
+   "id": "TC-004",
+   "req": "REQ-2",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Whitespace-only name rejected",
+   "status": "Fail",
+   "actual": "msg=\"\", rows=1 ([[\"   \",\"01712345678\"]]) -> FUN-001 (3/3)",
+   "evidence": [
+    "evidence/TC-004.png"
+   ],
+   "script": "scripts/TC-004.spec.ts"
+  },
+  {
+   "id": "TC-005",
+   "req": "REQ-3",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Empty phone rejected",
+   "status": "Pass",
+   "actual": "msg=\"Invalid phone\", rows=0",
+   "evidence": [
+    "evidence/TC-005.png"
+   ],
+   "script": "scripts/TC-005.spec.ts"
+  },
+  {
+   "id": "TC-006",
+   "req": "REQ-3",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "10-digit phone (min-1 boundary) rejected",
+   "status": "Fail",
+   "actual": "msg=\"\", rows=[[\"QA_FT_rw43j_Ten\",\"0171234567\"]] -> FUN-002 (3/3)",
+   "evidence": [
+    "evidence/TC-006.png"
+   ],
+   "script": "scripts/TC-006.spec.ts"
+  },
+  {
+   "id": "TC-007",
+   "req": "REQ-3",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "12-digit phone (max+1) rejected",
+   "status": "Pass",
+   "actual": "msg=\"Invalid phone\", rows=0",
+   "evidence": [
+    "evidence/TC-007.png"
+   ],
+   "script": "scripts/TC-007.spec.ts"
+  },
+  {
+   "id": "TC-008",
+   "req": "REQ-3",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Phone with letters / symbols / spaces rejected",
+   "status": "Pass",
+   "actual": "0171234567a:Invalid phone; +8801712345:Invalid phone; 017 1234567:Invalid phone; 01712-34567:Invalid phone rows=0",
+   "evidence": [
+    "evidence/TC-008.png"
+   ],
+   "script": "scripts/TC-008.spec.ts"
+  },
+  {
+   "id": "TC-009",
+   "req": "REQ-3",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Bangla digits phone (০১৭১২৩৪৫৬৭৮)",
+   "status": "Pass",
+   "actual": "msg=\"Invalid phone\", rows=0 (informational: PRD silent on Bangla digits)",
+   "evidence": [
+    "evidence/TC-009.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-010",
+   "req": "REQ-5",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "positive",
+   "title": "Search by exact and partial name filters rows",
+   "status": "Pass",
+   "actual": "rows=[[\"QA_FT_rw43j_Karim\",\"01712345671\"]] Total: 1",
+   "evidence": [
+    "evidence/TC-010.png"
+   ],
+   "script": "scripts/TC-010.spec.ts"
+  },
+  {
+   "id": "TC-011",
+   "req": "REQ-5",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Search is case-insensitive",
+   "status": "Fail",
+   "actual": "search \"karim\" for \"QA_FT_rw43j_Karim\" -> rows=0 -> FUN-005 (3/3)",
+   "evidence": [
+    "evidence/TC-011.png"
+   ],
+   "script": "scripts/TC-011.spec.ts"
+  },
+  {
+   "id": "TC-012",
+   "req": "REQ-5",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Search with no match shows empty state",
+   "status": "Fail",
+   "actual": "rows=0, Total: 0, empty-state message visible=false | Not a defect: no empty-state text (see SUG-005)",
+   "evidence": [
+    "evidence/TC-012.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-013",
+   "req": "REQ-5",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "negative",
+   "title": "Clearing search restores full list",
+   "status": "Pass",
+   "actual": "rows=2",
+   "evidence": [
+    "evidence/TC-013.png"
+   ],
+   "script": "scripts/TC-013.spec.ts"
+  },
+  {
+   "id": "TC-014",
+   "req": "REQ-5",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "localisation",
+   "title": "Bangla name saved, displayed and searchable",
+   "status": "Pass",
+   "actual": "rows=[[\"QA_FT_rw43j_রহিম\",\"01712345678\"]]",
+   "evidence": [
+    "evidence/TC-014.png"
+   ],
+   "script": "scripts/TC-014.spec.ts"
+  },
+  {
+   "id": "TC-015",
+   "req": "REQ-1",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "security",
+   "title": "HTML/script in Name is rendered as text, not executed",
+   "status": "Fail",
+   "actual": "dialog fired=true, <img> injected=1, cell text=\"QA_FT_rw43j_\" -> FUN-003 (3/3)",
+   "evidence": [
+    "evidence/TC-015.png"
+   ],
+   "script": "scripts/TC-015.spec.ts"
+  },
+  {
+   "id": "TC-016",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Delete correct row while search filter is active",
+   "status": "Fail",
+   "actual": "after deleting filtered \"Gamma\": remaining=[\"QA_FT_rw43j_Beta\",\"QA_FT_rw43j_Gamma\"] -> FUN-004 (3/3)",
+   "evidence": [
+    "evidence/TC-016.png"
+   ],
+   "script": "scripts/TC-016.spec.ts"
+  },
+  {
+   "id": "TC-017",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Delete row without filter removes that row and updates Total",
+   "status": "Pass",
+   "actual": "rows=[[\"QA_FT_rw43j_B\",\"01712345672\"]] Total: 1",
+   "evidence": [
+    "evidence/TC-017.png"
+   ],
+   "script": "scripts/TC-017.spec.ts"
+  },
+  {
+   "id": "TC-018",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Double-click Add creates only one record",
+   "status": "Fail",
+   "actual": "rows after double click=2 -> FUN-006 (3/3)",
+   "evidence": [
+    "evidence/TC-018.png"
+   ],
+   "script": "scripts/TC-018.spec.ts"
+  },
+  {
+   "id": "TC-019",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Duplicate customer (same name+phone) is prevented or warned",
+   "status": "Fail",
+   "actual": "rows=2, msg=\"\" | Not a defect: PRD silent on duplicates (SUG-004)",
+   "evidence": [
+    "evidence/TC-019.png"
+   ],
+   "script": "scripts/TC-019.spec.ts"
+  },
+  {
+   "id": "TC-020",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Form fields cleared after successful add",
+   "status": "Fail",
+   "actual": "name=\"QA_FT_rw43j_Clr\", phone=\"01712345678\" | Not a defect: UX gap (SUG-002)",
+   "evidence": [
+    "evidence/TC-020.png"
+   ],
+   "script": "scripts/TC-020.spec.ts"
+  },
+  {
+   "id": "TC-021",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Leading/trailing spaces in name are trimmed",
+   "status": "Fail",
+   "actual": "stored cell=\"  QA_FT_rw43j_Trim  \" | Not a defect: validation gap (SUG-003)",
+   "evidence": [
+    "evidence/TC-021.png"
+   ],
+   "script": "scripts/TC-021.spec.ts"
+  },
+  {
+   "id": "TC-022",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Enter key in phone field submits the form",
+   "status": "Pass",
+   "actual": "rows=1",
+   "evidence": [
+    "evidence/TC-022.png"
+   ],
+   "script": "scripts/TC-022.spec.ts"
+  },
+  {
+   "id": "TC-023",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Over-long name (5000 chars) handled",
+   "status": "Fail",
+   "actual": "rows=1, horizontal overflow=true | Not a defect: no maxlength, table overflows (SUG-006)",
+   "evidence": [
+    "evidence/TC-023.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-024",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Validation error clears after correcting input",
+   "status": "Pass",
+   "actual": "before=\"Name is required\", after=\"\"",
+   "evidence": [
+    "evidence/TC-024.png"
+   ],
+   "script": "scripts/TC-024.spec.ts"
+  },
+  {
+   "id": "TC-025",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Success feedback shown after add",
+   "status": "Fail",
+   "actual": "success text present=false | Not a defect: no success feedback (SUG-002)",
+   "evidence": [
+    "evidence/TC-025.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-026",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "export",
+   "title": "Export CSV downloads file matching table",
+   "status": "Fail",
+   "actual": "no download, no navigation, no message after click -> FUN-007 (3/3)",
+   "evidence": [
+    "evidence/TC-026.png"
+   ],
+   "script": "scripts/TC-026.spec.ts"
+  },
+  {
+   "id": "TC-027",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Data persists after page reload",
+   "status": "Fail",
+   "actual": "rows after reload=0 (PRD silent on persistence; env note says in-memory) | Expected per environment note (in-memory data); recorded as assumption",
+   "evidence": [
+    "evidence/TC-027.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-028",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Phone with leading/trailing spaces",
+   "status": "Pass",
+   "actual": "msg=\"Invalid phone\", rows=0",
+   "evidence": [
+    "evidence/TC-028.png"
+   ],
+   "script": ""
+  },
+  {
+   "id": "TC-029",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Phone must look like BD mobile (starts 01)",
+   "status": "Fail",
+   "actual": "\"99999999999\" -> msg=\"\", rows=1 -> FUN-008 (3/3)",
+   "evidence": [
+    "evidence/TC-029.png"
+   ],
+   "script": "scripts/TC-029.spec.ts"
+  },
+  {
+   "id": "TC-030",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "edge-case",
+   "title": "Keyboard Tab order name -> phone -> Add",
+   "status": "Pass",
+   "actual": "after name: phone, then: add",
+   "evidence": [
+    "evidence/TC-030.png"
+   ],
+   "script": "scripts/TC-030.spec.ts"
+  },
+  {
+   "id": "TC-031",
+   "req": "EXPLORATORY",
+   "module": "Navigation",
+   "role": "anonymous",
+   "kind": "element",
+   "title": "Header \"Help\" link opens a Help page",
+   "status": "Fail",
+   "actual": "help.html returns 404 \"File not found\" -> FUN-009 (3/3)",
+   "evidence": [
+    "evidence/TC-031.png"
+   ],
+   "script": "scripts/TC-031.spec.ts"
+  },
+  {
+   "id": "TC-032",
+   "req": "EXPLORATORY",
+   "module": "Navigation",
+   "role": "anonymous",
+   "kind": "element",
+   "title": "Footer \"Privacy\" link opens a privacy page",
+   "status": "Fail",
+   "actual": "href=\"#\": URL becomes index.html#, page unchanged -> FUN-010 (3/3)",
+   "evidence": [],
+   "script": "scripts/TC-032.spec.ts"
+  },
+  {
+   "id": "TC-033",
+   "req": "EXPLORATORY",
+   "module": "Customers",
+   "role": "anonymous",
+   "kind": "resilience",
+   "title": "Add customer while browser offline",
+   "status": "Pass",
+   "actual": "Row added (app is fully client-side, no network dependency)",
+   "evidence": [],
+   "script": ""
+  },
+  {
+   "id": "TC-034",
+   "req": "EXPLORATORY",
+   "module": "Navigation",
+   "role": "anonymous",
+   "kind": "element",
+   "title": "Home, About, Contact, About>Back links",
+   "status": "Pass",
+   "actual": "Home->index (Customers), About->about.html, Contact->about.html, Back->index.html; all 200",
+   "evidence": [],
+   "script": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "FUN-001",
+   "case": "TC-004",
+   "related_tc": [
+    "TC-004"
+   ],
+   "module": "Customers",
+   "submodule": "Add form",
+   "role": "anonymous",
+   "issue_type": "Validation",
+   "severity": "Medium",
+   "title": "[Customers] Customer is created with a blank name when Name contains only spaces",
+   "summary": "Name required check compares to empty string only; whitespace-only names are saved.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Open index.html",
+    "Enter \"   \" (3 spaces) in Name",
+    "Enter 01712345678 in Phone",
+    "Click Add Customer"
+   ],
+   "expected": "Error \"Name is required\"; no row added (REQ-2).",
+   "actual": "No error; a row with a blank-looking name is added and Total becomes 1.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: validation uses n===\"\" without trim().",
+   "evidence": [
+    "evidence/FUN-001.png"
+   ]
+  },
+  {
+   "id": "FUN-002",
+   "case": "TC-006",
+   "related_tc": [
+    "TC-006"
+   ],
+   "module": "Customers",
+   "submodule": "Add form",
+   "role": "anonymous",
+   "issue_type": "Validation",
+   "severity": "High",
+   "title": "[Customers] 10-digit phone number is accepted when REQ-3 requires exactly 11 digits",
+   "summary": "Phone validation accepts 10 or 11 digits.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Open index.html",
+    "Name: QA_FT_<run>_Ten",
+    "Phone: 0171234567 (10 digits)",
+    "Click Add Customer"
+   ],
+   "expected": "\"Invalid phone\" error; record not saved.",
+   "actual": "Record saved with 10-digit phone, no error.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: regex /^\\d{10,11}$/ instead of /^\\d{11}$/.",
+   "evidence": [
+    "evidence/FUN-002.png"
+   ]
+  },
+  {
+   "id": "FUN-003",
+   "case": "TC-015",
+   "related_tc": [
+    "TC-015"
+   ],
+   "module": "Customers",
+   "submodule": "Customer table",
+   "role": "anonymous",
+   "issue_type": "Security",
+   "severity": "Critical",
+   "title": "[Customers] HTML/script in Name is executed when the customer row is rendered",
+   "summary": "Name is inserted into the table as raw HTML, so markup and event handlers run (stored XSS pattern). Impact today is limited to the current tab because data is in-memory, but becomes cross-user once persistence is added.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Open index.html",
+    "Enter a name containing an HTML img tag with an event handler",
+    "Enter 01712345678",
+    "Click Add Customer"
+   ],
+   "expected": "Name displayed literally as text.",
+   "actual": "Browser renders an <img> element and the handler runs (dialog fired); cell text is truncated.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: render() builds rows with innerHTML and template literals without escaping. Fix: use textContent / createElement or escape HTML.",
+   "evidence": [
+    "evidence/FUN-003.png"
+   ]
+  },
+  {
+   "id": "FUN-004",
+   "case": "TC-016",
+   "related_tc": [
+    "TC-016"
+   ],
+   "module": "Customers",
+   "submodule": "Delete",
+   "role": "anonymous",
+   "issue_type": "Data",
+   "severity": "Critical",
+   "title": "[Customers] Delete removes a different customer when a search filter is active",
+   "summary": "Delete uses the row index in the filtered list against the full list, so the wrong record is deleted and the intended one remains.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Add QA_FT_<run>_Alpha / 01712345671",
+    "Add QA_FT_<run>_Beta / 01712345672",
+    "Add QA_FT_<run>_Gamma / 01712345673",
+    "Type \"Gamma\" in Search",
+    "Click Delete on the only visible row (Gamma)",
+    "Clear Search"
+   ],
+   "expected": "Gamma deleted; Alpha and Beta remain.",
+   "actual": "Alpha deleted; Beta and Gamma remain (silent data loss).",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: del(i) splices list at the filtered index i; should delete by stable ID.",
+   "evidence": [
+    "evidence/FUN-004.png"
+   ]
+  },
+  {
+   "id": "FUN-005",
+   "case": "TC-011",
+   "related_tc": [
+    "TC-011"
+   ],
+   "module": "Customers",
+   "submodule": "Search",
+   "role": "anonymous",
+   "issue_type": "Functional",
+   "severity": "Medium",
+   "title": "[Customers] Search returns no results when the query case differs from the stored name",
+   "summary": "Search is case-sensitive.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Add QA_FT_<run>_Karim / 01712345671",
+    "Type \"karim\" in Search"
+   ],
+   "expected": "Karim row shown (name search should be case-insensitive).",
+   "actual": "No rows, Total: 0.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: String.includes without toLowerCase().",
+   "evidence": [
+    "evidence/FUN-005.png"
+   ]
+  },
+  {
+   "id": "FUN-006",
+   "case": "TC-018",
+   "related_tc": [
+    "TC-018"
+   ],
+   "module": "Customers",
+   "submodule": "Add form",
+   "role": "anonymous",
+   "issue_type": "Functional",
+   "severity": "Medium",
+   "title": "[Customers] Duplicate records are created when Add Customer is clicked twice quickly",
+   "summary": "No submit lock during the 300 ms save delay.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Enter QA_FT_<run>_Dbl / 01712345678",
+    "Double-click Add Customer"
+   ],
+   "expected": "One record.",
+   "actual": "Two identical records, Total: 2.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: button not disabled while the setTimeout save is pending.",
+   "evidence": [
+    "evidence/FUN-006.png"
+   ]
+  },
+  {
+   "id": "FUN-007",
+   "case": "TC-026",
+   "related_tc": [
+    "TC-026"
+   ],
+   "module": "Customers",
+   "submodule": "Export",
+   "role": "anonymous",
+   "issue_type": "Functional",
+   "severity": "Medium",
+   "title": "[Customers] Export CSV does nothing when clicked",
+   "summary": "The Export CSV button has no handler: no download, no message.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Add one customer",
+    "Click Export CSV",
+    "Wait 3 s"
+   ],
+   "expected": "CSV file with the table rows downloads.",
+   "actual": "No download event, no navigation, no error message.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: no click handler bound to #export.",
+   "evidence": [
+    "evidence/FUN-007.png"
+   ]
+  },
+  {
+   "id": "FUN-008",
+   "case": "TC-029",
+   "related_tc": [
+    "TC-029"
+   ],
+   "module": "Customers",
+   "submodule": "Add form",
+   "role": "anonymous",
+   "issue_type": "Validation",
+   "severity": "Medium",
+   "title": "[Customers] Non-Bangladesh number 99999999999 is accepted when REQ-3 specifies a Bangladesh mobile",
+   "summary": "Any 11 digits pass; BD mobile prefix (01[3-9]) is not checked. Depends on assumption A-2.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Name: QA_FT_<run>_Pref",
+    "Phone: 99999999999",
+    "Click Add Customer"
+   ],
+   "expected": "\"Invalid phone\" (not a BD mobile number).",
+   "actual": "Record saved.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: regex checks digit count only.",
+   "evidence": [
+    "evidence/FUN-008.png"
+   ]
+  },
+  {
+   "id": "FUN-009",
+   "case": "TC-031",
+   "related_tc": [
+    "TC-031"
+   ],
+   "module": "Navigation",
+   "submodule": "Header nav",
+   "role": "anonymous",
+   "issue_type": "Functional",
+   "severity": "Medium",
+   "title": "[Navigation] Help link returns 404 when clicked from the header",
+   "summary": "help.html does not exist on the server.",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Open index.html",
+    "Click \"Help\" in the header"
+   ],
+   "expected": "Help page loads.",
+   "actual": "HTTP 404 \"File not found\"; console error logged.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: help.html not deployed or wrong href.",
+   "evidence": [
+    "evidence/FUN-009.png"
+   ]
+  },
+  {
+   "id": "FUN-010",
+   "case": "TC-032",
+   "related_tc": [
+    "TC-032"
+   ],
+   "module": "Navigation",
+   "submodule": "Footer",
+   "role": "anonymous",
+   "issue_type": "UI",
+   "severity": "Low",
+   "title": "[Navigation] Privacy link is a dead \"#\" link when clicked in the footer",
+   "summary": "Privacy link has href=\"#\".",
+   "preconditions": "Fresh load of http://localhost:8765/index.html (in-memory data, empty list)",
+   "steps": [
+    "Open index.html",
+    "Click \"Privacy\" in the footer"
+   ],
+   "expected": "Privacy policy page opens.",
+   "actual": "URL changes to index.html#; nothing else happens.",
+   "frequency": "Always",
+   "frequency_ratio": "3/3",
+   "suspected_cause": "Suspected: placeholder href left in place.",
+   "evidence": [
+    "evidence/FUN-010.png"
+   ]
+  }
+ ],
+ "retest": [],
+ "health": {
+  "console_errors": [
+   {
+    "page": "http://localhost:8765/index.html",
+    "message": "Failed to load resource: the server responded with a status of 404 (File not found) (index.html entries partly from deliberate XSS payload src=x; remainder from help.html 404)",
+    "count": 4
+   },
+   {
+    "page": "http://localhost:8765/help.html",
+    "message": "Failed to load resource: the server responded with a status of 404 (File not found) (index.html entries partly from deliberate XSS payload src=x; remainder from help.html 404)",
+    "count": 3
+   }
+  ],
+  "failed_requests": [
+   {
+    "method": "GET",
+    "path": "/help.html",
+    "status": 404,
+    "page": "http://localhost:8765/index.html"
+   },
+   {
+    "method": "GET",
+    "path": "/help.html",
+    "status": 404,
+    "page": "http://localhost:8765/help.html"
+   }
+  ],
+  "slow_calls": []
+ },
+ "role_matrix": [
+  {
+   "role": "anonymous",
+   "module": "Customers",
+   "action": "view",
+   "expected": "allow",
+   "actual": "allow",
+   "result": "Blocked"
+  },
+  {
+   "role": "anonymous",
+   "module": "Customers",
+   "action": "create",
+   "expected": "allow",
+   "actual": "allow",
+   "result": "Blocked"
+  },
+  {
+   "role": "anonymous",
+   "module": "Customers",
+   "action": "delete",
+   "expected": "allow",
+   "actual": "allow",
+   "result": "Blocked"
+  },
+  {
+   "role": "anonymous",
+   "module": "Customers",
+   "action": "export",
+   "expected": "allow",
+   "actual": "allow",
+   "result": "Blocked"
+  }
+ ],
+ "element_coverage": [
+  {
+   "page": "index.html",
+   "element": "Home (header)",
+   "type": "link",
+   "action": "Navigates to index.html",
+   "result": "OK",
+   "note": ""
+  },
+  {
+   "page": "index.html",
+   "element": "Help (header)",
+   "type": "link",
+   "action": "Navigates to help.html -> 404",
+   "result": "Broken",
+   "note": "FUN-009"
+  },
+  {
+   "page": "index.html",
+   "element": "About (header)",
+   "type": "link",
+   "action": "Opens about.html",
+   "result": "OK",
+   "note": ""
+  },
+  {
+   "page": "index.html",
+   "element": "Name input",
+   "type": "other",
+   "action": "Accepts text incl. Bangla, HTML",
+   "result": "OK",
+   "note": "No label element / aria-label; no maxlength"
+  },
+  {
+   "page": "index.html",
+   "element": "Phone input",
+   "type": "other",
+   "action": "Accepts any text; validated on submit",
+   "result": "OK",
+   "note": "Placeholder only, no label; type=text (no numeric keyboard)"
+  },
+  {
+   "page": "index.html",
+   "element": "Add Customer",
+   "type": "button",
+   "action": "Validates and adds row after 300 ms",
+   "result": "Mismatch",
+   "note": "Accepts 10-digit/blank names (FUN-001/002); not locked on double click (FUN-006)"
+  },
+  {
+   "page": "index.html",
+   "element": "Search by name",
+   "type": "other",
+   "action": "Filters on input",
+   "result": "Mismatch",
+   "note": "Case-sensitive (FUN-005)"
+  },
+  {
+   "page": "index.html",
+   "element": "Export CSV",
+   "type": "button",
+   "action": "No effect",
+   "result": "Broken",
+   "note": "FUN-007"
+  },
+  {
+   "page": "index.html",
+   "element": "Delete (row action)",
+   "type": "button",
+   "action": "Deletes row",
+   "result": "Mismatch",
+   "note": "Wrong row deleted when filtered (FUN-004); no confirmation"
+  },
+  {
+   "page": "index.html",
+   "element": "Privacy (footer)",
+   "type": "link",
+   "action": "href=\"#\", no navigation",
+   "result": "Broken",
+   "note": "FUN-010"
+  },
+  {
+   "page": "index.html",
+   "element": "Contact (footer)",
+   "type": "link",
+   "action": "Opens about.html",
+   "result": "Mismatch",
+   "note": "Label \"Contact\" but page is \"About\" with no contact info"
+  },
+  {
+   "page": "about.html",
+   "element": "Back",
+   "type": "link",
+   "action": "Returns to index.html",
+   "result": "OK",
+   "note": ""
+  }
+ ],
+ "suggestions": [
+  {
+   "id": "SUG-001",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "Accessibility",
+   "priority": "Medium",
+   "observation": "Name, Phone and Search inputs have no <label for> or aria-label; Phone and Search rely on placeholder only.",
+   "recommendation": "Add visible <label> elements tied to each input; add aria-live to #msg so errors are announced.",
+   "evidence": []
+  },
+  {
+   "id": "SUG-002",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "UX",
+   "priority": "Medium",
+   "observation": "After a successful add the Name and Phone fields keep their values and no success message appears (TC-020, TC-025). This also invites accidental duplicates.",
+   "recommendation": "Clear and refocus the form after save and show a short \"Customer added\" confirmation.",
+   "evidence": [
+    "evidence/TC-020.png"
+   ]
+  },
+  {
+   "id": "SUG-003",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "Validation",
+   "priority": "Low",
+   "observation": "Leading/trailing spaces in Name are stored as-is (TC-021); phone with surrounding spaces is rejected instead of trimmed (TC-028).",
+   "recommendation": "Trim Name and Phone before validation and save.",
+   "evidence": [
+    "evidence/TC-021.png"
+   ]
+  },
+  {
+   "id": "SUG-004",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "Requirement gap",
+   "priority": "Medium",
+   "observation": "The same Name+Phone can be added repeatedly with no warning (TC-019).",
+   "recommendation": "PRD should state whether phone must be unique; if so enforce it with a clear error.",
+   "evidence": [
+    "evidence/TC-019.png"
+   ]
+  },
+  {
+   "id": "SUG-005",
+   "module": "Customers",
+   "screen": "Customer table",
+   "category": "UX",
+   "priority": "Low",
+   "observation": "Empty list and zero-match search show an empty table with only \"Total: 0\" (TC-012).",
+   "recommendation": "Show an empty-state message, e.g. \"No customers found\".",
+   "evidence": [
+    "evidence/TC-012.png"
+   ]
+  },
+  {
+   "id": "SUG-006",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "Validation",
+   "priority": "Low",
+   "observation": "No max length on Name; a 5000-char name is saved and causes horizontal page overflow (TC-023).",
+   "recommendation": "Set a max length (e.g. 100) and wrap/ellipsis long text in table cells.",
+   "evidence": [
+    "evidence/TC-023.png"
+   ]
+  },
+  {
+   "id": "SUG-007",
+   "module": "Customers",
+   "screen": "Customer table",
+   "category": "UX",
+   "priority": "Medium",
+   "observation": "Delete removes a row immediately with no confirmation or undo.",
+   "recommendation": "Add a confirm dialog or an undo toast for Delete.",
+   "evidence": []
+  },
+  {
+   "id": "SUG-008",
+   "module": "Customers",
+   "screen": "Customer table",
+   "category": "Requirement gap",
+   "priority": "Medium",
+   "observation": "\"Total\" shows the filtered count while searching, not the overall customer count. PRD REQ-4 does not define which.",
+   "recommendation": "PRD to define; consider \"Showing X of Y\".",
+   "evidence": []
+  },
+  {
+   "id": "SUG-009",
+   "module": "Customers",
+   "screen": "Add form",
+   "category": "UX",
+   "priority": "Low",
+   "observation": "Phone error says only \"Invalid phone\".",
+   "recommendation": "Use a specific message: \"Phone must be 11 digits, e.g. 01712345678\"; use inputmode=\"numeric\" on Phone.",
+   "evidence": []
+  },
+  {
+   "id": "SUG-010",
+   "module": "Customers",
+   "screen": "All",
+   "category": "Testability",
+   "priority": "Low",
+   "observation": "Row Delete buttons have no stable id/test hook and use inline onclick with index.",
+   "recommendation": "Give rows a data-id and data-testid attributes; bind handlers by ID.",
+   "evidence": []
+  },
+  {
+   "id": "SUG-011",
+   "module": "Navigation",
+   "screen": "Footer",
+   "category": "Content",
+   "priority": "Low",
+   "observation": "\"Contact\" link opens the About page, which has no contact details.",
+   "recommendation": "Point Contact to a real contact page or rename the link.",
+   "evidence": []
+  },
+  {
+   "id": "SUG-012",
+   "module": "Customers",
+   "screen": "All",
+   "category": "Requirement gap",
+   "priority": "Medium",
+   "observation": "Data is lost on reload (TC-027); accepted per environment note but PRD does not state persistence.",
+   "recommendation": "PRD should define persistence (local storage or backend) for v1.0.",
+   "evidence": [
+    "evidence/TC-027.png"
+   ]
+  }
+ ],
+ "assumptions": [
+  "A-1: \"Total\" in REQ-4 is assumed to mean the count of rows shown; it currently shows the filtered count (SUG-008).",
+  "A-2: \"Bangladesh mobile\" in REQ-3 is assumed to mean 11 digits starting 01[3-9]; FUN-008 depends on this.",
+  "A-3: Search (REQ-5) is assumed to be case-insensitive partial match, the common user expectation.",
+  "A-4: Data loss on reload is expected (in-memory per environment note).",
+  "A-5: Bangla digits in Phone (০১৭...) are rejected; PRD is silent, behaviour accepted.",
+  "A-6: Requirements derived from PRD.md (no requirements.json from qa-doc-analyst existed); saved as requirements.json."
+ ],
+ "scripts": [
+  "scripts/TC-001.spec.ts",
+  "scripts/TC-002.spec.ts",
+  "scripts/TC-003.spec.ts",
+  "scripts/TC-004.spec.ts",
+  "scripts/TC-005.spec.ts",
+  "scripts/TC-006.spec.ts",
+  "scripts/TC-007.spec.ts",
+  "scripts/TC-008.spec.ts",
+  "scripts/TC-010.spec.ts",
+  "scripts/TC-011.spec.ts",
+  "scripts/TC-013.spec.ts",
+  "scripts/TC-014.spec.ts",
+  "scripts/TC-015.spec.ts",
+  "scripts/TC-016.spec.ts",
+  "scripts/TC-017.spec.ts",
+  "scripts/TC-018.spec.ts",
+  "scripts/TC-019.spec.ts",
+  "scripts/TC-020.spec.ts",
+  "scripts/TC-021.spec.ts",
+  "scripts/TC-022.spec.ts",
+  "scripts/TC-024.spec.ts",
+  "scripts/TC-026.spec.ts",
+  "scripts/TC-029.spec.ts",
+  "scripts/TC-030.spec.ts",
+  "scripts/TC-031.spec.ts",
+  "scripts/TC-032.spec.ts",
+  "scripts/helpers.ts",
+  "scripts/playwright.config.ts"
+ ],
+ "not_tested": [
+  {
+   "area": "API testing",
+   "reason": "App is fully client-side; no network calls/endpoints exist."
+  },
+  {
+   "area": "Roles and permissions",
+   "reason": "No login or roles in the app; role_matrix marked Blocked."
+  },
+  {
+   "area": "Session handling",
+   "reason": "No authentication/session."
+  },
+  {
+   "area": "Export content/reconciliation",
+   "reason": "Export CSV produces no file (FUN-007)."
+  },
+  {
+   "area": "Network resilience (500/timeout/slow)",
+   "reason": "No API calls to mock; offline add verified (TC-033)."
+  },
+  {
+   "area": "Deep security (OWASP)",
+   "reason": "Out of scope; hand to qa-security-tester."
+  },
+  {
+   "area": "Two-tab concurrent edit",
+   "reason": "In-memory per-tab state; tabs cannot share data."
+  }
+ ],
+ "test_data_created": [
+  {
+   "type": "record",
+   "id": "in-memory",
+   "name": "QA_FT_rw43j_*",
+   "status": "deleted",
+   "note": "All records were in-memory per browser context and discarded when each context closed; nothing persisted."
+  }
+ ]
+}
