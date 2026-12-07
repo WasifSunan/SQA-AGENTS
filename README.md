@@ -20,6 +20,13 @@ Ten QA agents and a one-command pipeline (`/qa-lead`) for Claude Code. They read
 
 More `/qa-lead` commands: `/qa-lead smoke test` (quick check) and `/qa-lead retest, previous report reports/<file>.xlsx` (retest fixed bugs).
 
+## Requirements
+
+- **macOS first.** The steps below are written for a Mac (Homebrew, Terminal).
+- **Linux:** works. Install Node.js, git and Python with your package manager instead of `brew`, then follow the same steps.
+- **Windows:** use WSL2 (Ubuntu) and follow the Linux route. For mobile testing, `adb` must be able to reach the phone or emulator from WSL.
+- **Tools:** [Claude Code](https://docs.claude.com/en/docs/claude-code), Node.js 18+, Python 3, git. Optional: Maestro + Android platform tools (mobile), k6 (performance).
+
 ## Part 1: Install (only once)
 
 1. **Open Terminal:** press Cmd + Space, type Terminal, and press Enter.
