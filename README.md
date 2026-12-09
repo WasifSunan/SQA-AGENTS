@@ -7,7 +7,7 @@ Ten QA agents and a one-command pipeline (`/qa-lead`) for Claude Code. They read
 | Agent | What it does | Call it |
 |---|---|---|
 | ⭐ `/qa-lead` | Runs all the needed agents for you, then makes the report | `/qa-lead full run` |
-| 📄 `qa-doc-analyst` | Reads the PRD/BRD, lists what to test, finds missing or unclear points | `Use qa-doc-analyst on docs/PRD.pdf` |
+| 📄 `qa-doc-analyst` | Reads the PRD/BRD, lists what to test, finds missing or unclear points; delivers an Excel test plan | `Use qa-doc-analyst on docs/PRD.pdf` |
 | 🧪 `qa-functional-tester` | Tests every feature, button and link like a human, tries edge cases, suggests improvements. Web and mobile (APK). Modes: smoke / full / prd-only / retest | `Use qa-functional-tester` |
 | 🔌 `qa-api-tester` | Tests the backend API from Swagger/OpenAPI or Postman | `Use qa-api-tester with docs/openapi.yaml` |
 | ♿ `qa-accessibility-tester` | WCAG 2.2 AA: keyboard, screen readers, colours, text size | `Use qa-accessibility-tester` |
