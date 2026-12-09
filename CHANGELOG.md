@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0 - 2026-12-09 - qa-api-tester advanced tests
+- **Concurrency and race conditions:** parallel identical and mixed requests (default 10, max 50) on money, stock, booking, redeem-once and state-change endpoints; judged by reading state back, 3 runs each.
+- **Multi-step workflows:** chained journeys with happy, mid-failure, out-of-order, repeat-final and other-user variants, saved as `scripts/api/workflows/`.
+- **Schema-driven fuzzing:** Schemathesis via `uvx`/`pipx` (no global install), fixed seed, read-only unless writes are allowed; every failure replayed and minimised before logging.
+- **Spec quality:** Spectral lint (advisory), live-vs-spec drift, and breaking-change diff against the previous spec; tested spec copied to `qa-output/<date>/contract/`.
+- **Webhooks and gateway faults:** bad signature, replay, duplicate, out-of-order and late events; timeouts, 5xx and late success via a localhost mock gateway (`api.mock_gateway`). Never a real gateway.
+- **CI-ready suite:** JUnit + HTML reports, a GitHub Actions template (staging/dev only, files created but never committed), Postman/Newman export.
+- New `api` block in `qa-config.json`; `findings-api.json` gains `concurrency_targets`, `workflows`, `fuzz`, `contract_report`, `ci_artifacts` and new kinds.
+- Advanced tests never run on live domains (production-mode table updated); qa-reporter's API sheet shows the new sections. User-Agent bumped to `QA-Agents/1.8`.
+- New `demo/api-benchmark/` (VoltPay): 6 planted API defects and 5 traps with an answer key.
+
 ## 1.7.0 - 2026-12-09 - Requirements analysis Excel report
 - qa-doc-analyst now delivers an Excel workbook as well as `requirements.json` and `requirements-analysis.md`: Summary (counts, per-module breakdown, top 10 gaps), Requirements (with coverage), Gaps & Ambiguities (Status dropdown, PO answer column), Test Cases (Actual result, Status dropdown, Bug ID, Remarks: ready for execution), Traceability Matrix (scenarios and related gaps) and an empty Bug Tracker with qa-reporter's 23 columns.
 - New `scripts/build-analysis-xlsx.py` builds the workbook deterministically from `requirements.json`; app name and owner come from `--app`/`--owner` or `qa-config.json`. Warns on uncovered requirements and unknown requirement IDs.
