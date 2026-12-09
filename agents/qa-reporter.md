@@ -65,7 +65,7 @@ Columns: Role, Module, Action, Expected, Actual, Result; Fail rows coloured red.
 
 ### Optional sheets (only when the data exists)
 - **Accessibility:** WCAG criterion, level, page, element, severity, who is affected, fix, evidence. Summary: findings by WCAG level.
-- **API:** endpoint table (method, path, cases, pass, fail, blocked) and slow calls. Summary: endpoints covered.
+- **API:** endpoint table (method, path, cases, pass, fail, blocked) and slow calls, then (when present in `findings-api.json`) Concurrency (endpoint, parallel, runs, bad runs, state check, result), Workflows (name, variant, result, step that broke), Fuzz totals (tool, seed, examples, confirmed, dropped) and Contract (drift and breaking changes; lint count only). Summary: endpoints covered, races found, workflows broken, breaking changes.
 - **Performance:** one row per stage (type, VUs, RPS, p50/p95/p99, error rate, result) with budget cells red when broken, then page metrics and the breaking point.
 - **Visual Changes:** page, viewport, diff %, verdict, links to baseline/current/diff images.
 - Defects from accessibility, API and performance go into Bug Tracker like the rest (Issue Type Accessibility → UI with the WCAG criterion in QA comment1; API → API; Performance → Performance). Source IDs: A11Y-, API-, PERF-.

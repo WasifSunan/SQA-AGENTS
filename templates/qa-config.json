@@ -36,6 +36,7 @@
   ],
   "browsers": ["chromium", "firefox", "webkit"],
   "a11y_standard": "WCAG 2.2 AA",
+  "api": { "concurrency": 10, "concurrency_max": 50, "fuzz_examples": 100, "fuzz_seed": 42, "webhook_secret_env": "QA_WEBHOOK_SECRET", "mock_gateway": false, "prev_spec": "" },
   "perf_budgets": { "api_p95_ms": 1000, "api_p99_ms": 2000, "error_rate": 0.01, "lcp_ms": 2500, "expected_peak_users": 50 },
   "visual_diff_threshold": 0.01,
   "bug_tracker": {

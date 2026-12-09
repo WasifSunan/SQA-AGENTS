@@ -203,7 +203,7 @@ Live (production) domains are tested only in **production-passive** mode: read-o
 - **Rate.** At most `max_rps` requests per second (default 2) and `max_requests` in total (default 500), counting browser page loads and their sub-requests as one each. Stop when the budget is used up and say what was not covered.
 - **Kill switch.** Stop at once and tell the user if you see 3 server errors (5xx) in a row, any 429 or WAF/bot block page, a CAPTCHA, an account lockout warning, or responses more than 3x slower than at the start. Do not retry.
 - **Scope.** Only hosts the gate allowed. No third-party hosts, no subdomain discovery by brute force, no port scans.
-- **User-Agent.** Send `QA-Agents/1.6 (authorised passive test; contact in report)` on scripted requests (Playwright `userAgent`, `curl -A`).
+- **User-Agent.** Send `QA-Agents/1.8 (authorised passive test; contact in report)` on scripted requests (Playwright `userAgent`, `curl -A`).
 - **Accounts and data.** Test accounts only. Never view, export or screenshot real customers' data beyond the minimum that proves an issue; mask it. Never use credentials or keys you find.
 - **Audit log.** Append every request to `qa-output/<date>/production-audit.log`: ISO time, method, URL (tokens masked), status, response ms. Note the gate result and the user's confirmation at the top.
 - **Urgent findings.** A Critical or High finding on a live domain (exposed secret, data leak, broken access control): stop that line of testing and tell the user right away so they can tell the client, before the report.
@@ -213,7 +213,7 @@ Live (production) domains are tested only in **production-passive** mode: read-o
 |---|---|---|
 | qa-security-tester | TLS and certificate, security headers, cookie flags, CORS and CSP review; client-side secrets scan of loaded JS, source maps and storage; GET-only checks for exposed files (`/.git/HEAD`, `/.env`, `*.map`, Swagger/OpenAPI, GraphQL introspection, debug pages) from a fixed list of at most 30 paths; access matrix with GET only, using test accounts (anonymous vs each role, and test account A vs test account B's objects); error-page and response information leaks; outdated library versions from loaded scripts | Injection payloads (SQL, XSS, command, template), mass assignment and all write probes, brute force or lockout tests, fuzzing, SSRF, path traversal, rate-limit tests, CVE exploit attempts, scanners (ZAP active scan, nuclei, sqlmap, nikto) |
 | qa-functional-tester | Read-only smoke: log in with the test account, navigate, open details, search, filter, sort, check links and console errors | Any submit, create, edit, delete, checkout, payment, upload, invite or message; negative tests that send forms |
-| qa-api-tester | GET endpoints: status codes, schema, auth required, pagination, error format | POST, PUT, PATCH, DELETE; validation tests that send bodies |
+| qa-api-tester | GET endpoints: status codes, schema, auth required, pagination, error format; spec drift seen in those GET responses | POST, PUT, PATCH, DELETE; validation tests that send bodies; concurrency and race tests, workflows, fuzzing (Schemathesis), webhook and gateway-fault tests |
 | qa-accessibility-tester | axe scans and manual checks on loaded pages | Submitting forms to see error messages (check only messages that appear without submitting) |
 | qa-responsive-tester | Screenshots at every viewport | Nothing extra |
 | qa-design-checker | Comparing loaded pages with the design | Nothing extra |
