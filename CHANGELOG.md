@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 - 2026-12-09 - Requirements analysis Excel report
+- qa-doc-analyst now delivers an Excel workbook as well as `requirements.json` and `requirements-analysis.md`: Summary (counts, per-module breakdown, top 10 gaps), Requirements (with coverage), Gaps & Ambiguities (Status dropdown, PO answer column), Test Cases (Actual result, Status dropdown, Bug ID, Remarks: ready for execution), Traceability Matrix (scenarios and related gaps) and an empty Bug Tracker with qa-reporter's 23 columns.
+- New `scripts/build-analysis-xlsx.py` builds the workbook deterministically from `requirements.json`; app name and owner come from `--app`/`--owner` or `qa-config.json`. Warns on uncovered requirements and unknown requirement IDs.
+- Gap schema gains a `module` field.
+
 ## 1.6.0 - 2026-11-29 - Live domains (production-passive mode)
 - New **production-passive** mode for live domains: read-only, rate-limited checks with a kill switch and a request audit log. No active mode.
 - `scripts/prod-gate.py` checks the target against the new `production` block in `qa-config.json` (mode, hosts, approved_by, approval_ref, expiry, contact, time windows) and refuses unknown or unapproved live hosts. The user must also confirm each run in the chat.
